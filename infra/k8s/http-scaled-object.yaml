@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stellar-tesla-7e0209b5f8-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-2148c4-coll-1471ec2408bb439799068743c1885357/ # e.g. /infallible-naveen-... stellar-tesla-7e0209b5f8/
+  scaleTargetRef:
+    name: stellar-tesla-7e0209b5f8-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stellar-tesla-7e0209b5f8-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
